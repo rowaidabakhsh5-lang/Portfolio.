@@ -647,3 +647,87 @@ document.querySelectorAll('.postTitle.type-words').forEach(el => {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ======================================
+// فتح المقال من الرابط والانتقال إليه
+// ======================================
+
+window.addEventListener("load", function () {
+
+  function openArticleFromURL() {
+
+    const hash = window.location.hash;
+
+    if (!hash || !hash.startsWith("#post-")) return;
+
+    const post = document.querySelector(hash);
+
+    if (!post || !post.classList.contains("post")) return;
+
+    // فتح المقال باستخدام الوظيفة الموجودة مسبقًا
+    const posts = document.querySelectorAll(".articlesDetails .post");
+
+    posts.forEach(function (p) {
+      p.classList.remove("is-open");
+      p.setAttribute("aria-expanded", "false");
+      p.style.maxHeight = "0px";
+    });
+
+    post.classList.add("is-open");
+    post.setAttribute("aria-expanded", "true");
+
+    // حساب ارتفاع المقال
+    const inner = post.querySelector(".postInner");
+
+    if (inner) {
+      post.style.maxHeight = inner.scrollHeight + "px";
+    }
+
+    // إظهار محتوى المقال
+    post.querySelectorAll(".lazy-reveal").forEach(function (el) {
+      el.classList.add("is-in");
+    });
+
+    // الانتقال إلى المقال بعد فتحه
+    setTimeout(function () {
+
+      const topbarOffset = 110;
+
+      const y = post.getBoundingClientRect().top
+        + window.pageYOffset
+        - topbarOffset;
+
+      window.scrollTo({
+        top: y,
+        behavior: "smooth"
+      });
+
+    }, 400);
+
+  }
+
+  openArticleFromURL();
+
+});
+
+
+
+
